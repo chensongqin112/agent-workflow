@@ -1,0 +1,25 @@
+{
+  "name": "agent-workflow",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "agent-workflow": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc && tsc -p tsconfig.test.json && node --test dist-test/gates.test.js dist-test/git.test.js dist-test/audit.test.js"
+  },
+  "dependencies": {
+    "@cursor/sdk": "^1.5.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
